@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Magazine Club Registration</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <style>
+    body { font-family: system-ui, Arial, sans-serif; padding: 24px; background:#f8fafc; }
+    .card { max-width: 520px; margin: 0 auto; background:#fff; padding: 20px; border-radius:16px; box-shadow:0 8px 24px rgba(0,0,0,.08); }
+    h2 { margin: 0 0 12px; }
+    .muted { color:#475569; margin-bottom:16px; }
+    label { display:block; margin:12px 0 6px; font-weight:600; }
+    input, select, button { width:100%; padding:10px; border-radius:10px; border:1px solid #cbd5e1; font-size:14px; }
+    button { cursor:pointer; border:0; background:#16a34a; color:#fff; font-weight:700; }
+    button:hover { filter:brightness(.95); }
+    .row { display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+    .hidden { display:none; }
+    .msg { margin-top:12px; font-size:14px; }
+    .msg.ok { color:#16a34a; }
+    .msg.err { color:#dc2626; }
+    .pill { display:inline-block; padding:4px 10px; background:#d1fae5; color:#065f46; border-radius:999px; font-size:12px; font-weight:700; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div style="display:flex; align-items:center; gap:10px; justify-content:space-between;">
+      <h2>Magazine Club Registration</h2>
+      <span class="pill">Magazine Club</span>
+    </div>
+    <p class="muted">First check if you’re already registered. If not, the form will unlock.</p>
+
+    <div id="precheck">
+      <label for="pc-studentId">Student ID</label>
+      <input id="pc-studentId" type="text" placeholder="e.g. 520001" />
+      <button id="btn-check" style="margin-top:12px;">Check Eligibility</button>
+      <div id="check-msg" class="msg"></div>
+    </div>
+
+    <form id="reg-form" class="hidden" autocomplete="on">
+      <div class="row">
+        <div>
+          <label for="studentId">Student ID</label>
+          <input id="studentId" type="text" required />
+        </div>
+        <div>
+          <label for="studentName">Student Name</label>
+          <input id="studentName" type="text" required />
+        </div>
+      </div>
+
+      <label for="studentGmail">Gmail</label>
+      <input id="studentGmail" type="email" required placeholder="name@gmail.com" />
+
+      <label for="contactNo">Contact No</label>
+      <input id="contactNo" type="text" required placeholder="10-digit number" />
+
+      <div class="row">
+        <div>
+          <label for="year">Year</label>
+          <select id="year" required>
+            <option value="" disabled selected>Select year</option>
+            <option value="1">1</option><option value="2">2</option>
+            <option value="3">3</option><option value="4">4</option>
+          </select>
+        </div>
+        <div>
+          <label for="departmentName">Department</label>
+          <select id="departmentName" required>
+            <option value="" disabled selected>Select department</option>
+            <option>Computer Science</option><option>Information Technology</option>
+            <option>Mechanical</option><option>Electrical</option><option>Instrumentation</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" style="margin-top:16px;">Submit Registration</button>
+      <div id="submit-msg" class="msg"></div>
+    </form>
+  </div>
+
+  <script>
+    const API = "http://localhost:8080/api/clubs";
+    const $ = (id) => document.getElementById(id);
+
+    const regFormEl = $("reg-form");
+    const checkMsg = $("check-msg");
+    const submitMsg = $("submit-msg");
+    const pcStudentId = $("pc-studentId");
+
+    function fillFormFromPrecheck() {
+      $("studentId").value = pcStudentId.value.trim();
+    }
+
+    $("btn-check").addEventListener("click", async () => {
+      checkMsg.textContent = "";
+      checkMsg.className = "msg";
+      const studentId = pcStudentId.value.trim();
+
+      if (!studentId) {
+        checkMsg.textContent = "Please enter Student ID.";
+        checkMsg.classList.add("err");
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API}/exists-magazine?studentId=${encodeURIComponent(studentId)}`);
+        const exists = await res.json();
+
+        if (exists) {
+          checkMsg.textContent = "You are already registered for Magazine Club.";
+          checkMsg.classList.add("err");
+          regFormEl.classList.add("hidden");
+        } else {
+          checkMsg.textContent = "Not registered. Please fill the form.";
+          checkMsg.classList.add("ok");
+          fillFormFromPrecheck();
+          regFormEl.classList.remove("hidden");
+          regFormEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      } catch (e) {
+        checkMsg.textContent = "Error checking registration.";
+        checkMsg.classList.add("err");
+      }
+    });
+
+    regFormEl.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitMsg.textContent = "";
+      submitMsg.className = "msg";
+
+      const payload = {
+        studentId: $("studentId").value.trim(),
+        studentName: $("studentName").value.trim(),
+        gmail: $("studentGmail").value.trim(),
+        contactNo: $("contactNo").value.trim(),
+        year: Number($("year").value),
+        department: $("departmentName").value
+      };
+
+      try {
+        const res = await fetch(`${API}/register-magazine`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (res.ok) {
+          window.location.href = "success.html";
+        } else {
+          const errorText = await res.text();
+          submitMsg.textContent = `Registration failed: ${errorText}`;
+          submitMsg.classList.add("err");
+        }
+      } catch (e) {
+        submitMsg.textContent = "Network error. Please try again.";
+        submitMsg.classList.add("err");
+      }
+    });
+  </script>
+</body>
+</html>

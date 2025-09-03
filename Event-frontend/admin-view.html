@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Club Members</title>
+  <style>
+    body {
+      background-color: #fdffcd;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      width: 320px;
+    }
+
+    .card h3 {
+      margin-bottom: 15px;
+      font-size: 20px;
+      text-align: center;
+      color: #233142;
+    }
+
+    .club-btn {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 10px;
+      background: #233142;
+      color:#fcfefe ;
+      font-size: 16px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: 0.3s;
+    
+    }
+
+    .club-btn:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h3>Choose a Club</h3>
+    <button class="club-btn" onclick="fetchStudents('Drama Club')">Drama Club</button>
+    <button class="club-btn" onclick="fetchStudents('Dance Club')">Dance Club</button>
+    <button class="club-btn" onclick="fetchStudents('Music Club')">Music Club</button>
+    <button class="club-btn" onclick="fetchStudents('Arts and Painting Club')">Arts & Painting Club</button>
+    <button class="club-btn" onclick="fetchStudents('Advertisement and Magazine Club')">Advertisement & Magazine</button>
+    <button class="club-btn" onclick="fetchStudents('Photography Club')">Photography Club</button>
+  </div>
+
+  <script>
+    const endpointMap = {
+      "Drama Club": "get-drama",
+      "Dance Club": "get-dance",
+      "Music Club": "get-music",
+      "Arts and Painting Club": "get-arts",
+      "Advertisement and Magazine Club": "get-magazine",
+      "Photography Club": "get-photography"
+    };
+
+    async function fetchStudents(clubName) {
+      const endpoint = endpointMap[clubName];
+      if (!endpoint) {
+        alert("Invalid club selected");
+        return;
+      }
+
+      try {
+        const response = await fetch(`http://localhost:8080/api/clubs/${endpoint}`);
+        if (!response.ok) throw new Error("Failed to fetch");
+
+        const data = await response.json();
+
+        let newWindow = window.open("", "_blank");
+        let html = `
+          <html>
+          <head>
+            <title>${clubName} Members</title>
+            <style>
+              body { 
+              font-family: Arial, sans-serif; background: #fdffcd; padding: 20px;
+               }
+              h2 { text-align: center; color:#222831; }
+              table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+              th, td { padding: 10px; border: 1px solid #222831; text-align: left; }
+              th { background: #fdffcd; color: #222831; }
+              tr:nth-child(even) { background: #f9f9f9; }
+            </style>
+          </head>
+          <body>
+            <h2>${clubName} Members</h2>
+        `;
+
+        if (data.length === 0) {
+          html += "<p>No students found</p>";
+        } else {
+          html += `
+            <table>
+              <tr>
+                <th>Name</th>
+                <th>Year</th>
+                <th>Department</th>
+                <th>Email</th>
+                <th>Contact No</th>
+              </tr>
+          `;
+          data.forEach(student => {
+            html += `
+              <tr>
+                <td>${student.studentName}</td>
+                <td>${student.year} Year</td>
+                <td>${student.department}</td>
+                <td>${student.gmail}</td>
+                <td>${student.contactNo}</td>
+              </tr>
+            `;
+          });
+          html += "</table>";
+        }
+
+        html += "</body></html>";
+        newWindow.document.write(html);
+
+      } catch (error) {
+        alert("Error fetching data: " + error.message);
+      }
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Clubs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Nunito:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      padding-top: 0px;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-bottom: 20px;
+      font-family: 'Nunito', sans-serif;
+      background: #f0f2f5;
+      color: #333;
+      align-content: center;
+    }
+
+    h2 {
+      margin-top: 5px;
+      text-align: center;
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+      color: #3a3a3a;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      padding: 10px 10px;
+      position: relative;
+      text-align: center;
+      transition: transform 0.3s ease;
+
+      display: flex;
+  flex-direction: column; /* stack items vertically */
+  align-items: center;     /* center horizontally */
+  justify-content: center; /* center vertically */
+  text-align: center;      /* center text inside elements */
+  padding: 20px;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card-number {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: #3f72af;
+      color: white;
+      font-size: 0.9rem;
+      font-weight: bold;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .card-icon {
+      width: 150px;
+      height: 150px;
+      margin-bottom: 15px;
+      object-fit:cover;
+      
+    }
+
+    .card h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.2rem;
+      margin: 10px 0;
+      color: #222;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      background: #3f72af;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      transition: background 0.3s ease;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background: #2c5282;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>College Clubs</h2>
+
+  <div class="container">
+
+    <!-- Drama Club -->
+    <div class="card">
+       <h3>Drama Club</h3>
+      <img src="images/drama.webp" alt="Drama Icon" class="card-icon" />
+     
+     
+      <a href="register-drama.html" class="btn">Register</a>
+    </div>
+
+    <!-- Dance Club -->
+    <div class="card">
+      <h3>Dance Club</h3>
+      <img src="images/d1.jpg"  alt="Dance Icon" class="card-icon"  />
+     
+      
+      <a href="register-dance.html" class="btn">Register</a>
+    </div>
+
+    <!-- Music Club -->
+    <div class="card">
+       <h3>Music Club</h3>
+      <img src="images/music.png" alt="Music Icon" class="card-icon" />
+     
+      
+      <a href="register-music.html" class="btn">Register</a>
+    </div>
+
+    <!-- Arts & Painting Club -->
+    <div class="card">
+       <h3>Arts & Painting Club</h3>
+      <img src="images/art.webp" alt="Painting Icon" class="card-icon" />
+     
+      
+      <a href="register-arts.html" class="btn">Register</a>
+    </div>
+
+    <!-- Advertisement & Magazine -->
+    <div class="card">
+     <h3>Advertisement & Magazine</h3>
+      <img src="images/m1.jpg" alt="Magazine Icon" class="card-icon" />
+     
+      
+      <a href="register-adv.html" class="btn">Register</a>
+    </div>
+
+    <!-- Photography Club -->
+    <div class="card">
+    <h3>Photography Club</h3>
+      <img src="images/photography.webp" alt="Photography Icon" class="card-icon" />
+      
+      
+      <a href="register-photography.html" class="btn">Register</a>
+    </div>
+
+  </div>
+</body>
+</html>
